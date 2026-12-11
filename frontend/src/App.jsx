@@ -19,15 +19,15 @@ const handleUpload = async () => {
 
   formData.append("myfile", file);
 
-  const response = await axios.post(
-    "http://localhost:5000/upload",
+ const response = await axios.post(
+    "https://ai-document-analyzer-ozuf.onrender.com/upload",
     formData
-  );
+);
 setPdfText(response.data.text);
   console.log(response.data);
 };
 const handleAsk = async () => {
-    const response = await axios.post("http://localhost:5000/ask", {
+    const response = await axios.post("https://ai-document-analyzer-ozuf.onrender.com/ask", {
         question: question,
         pdfText: pdfText
     });
